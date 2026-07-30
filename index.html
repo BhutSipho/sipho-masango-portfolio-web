@@ -429,6 +429,19 @@
               </ul>
             </div>
           </article>
+
+          <article class="timeline-card reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-company">Mathlogonolo Community Outreach</span>
+              <h3>Volunteer IT Tutor</h3>
+              <ul class="timeline-list">
+                <li>Tutored students in Information Technology</li>
+                <li>Assisted learners with practical computer skills</li>
+                <li>Helped explain technical concepts in an easy-to-understand manner</li>
+              </ul>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -437,28 +450,26 @@
         <div class="section-header reveal">
           <h2 class="section-title">My <span>Certifications</span></h2>
           <p class="section-subtitle">
-            Cloud and industry credentials supporting my development journey.
+            Verified credentials in cloud, networking, and professional IT skills.
           </p>
         </div>
 
-        <div class="cert-grid">
-          <div class="cert-card glass-card reveal">
-            <i class="bx bxl-aws" aria-hidden="true"></i>
-            <h3>AWS Certified Cloud Practitioner</h3>
-          </div>
-          <div class="cert-card glass-card reveal">
-            <i class="bx bxl-aws" aria-hidden="true"></i>
-            <h3>AWS Academy Cloud Foundations</h3>
-          </div>
-          <div class="cert-card glass-card reveal">
-            <i class="bx bxl-aws" aria-hidden="true"></i>
-            <h3>AWS Academy Cloud Security Foundations</h3>
-          </div>
-          <div class="cert-card glass-card reveal">
-            <i class="bx bxl-aws" aria-hidden="true"></i>
-            <h3>AWS Academy Data Center Technician</h3>
-          </div>
+        <div class="cert-filters reveal" role="tablist" aria-label="Filter certifications">
+          <button class="cert-filter active" type="button" data-filter="all" role="tab" aria-selected="true">
+            All <span class="cert-filter-count" data-count-for="all"></span>
+          </button>
+          <button class="cert-filter" type="button" data-filter="aws" role="tab" aria-selected="false">
+            AWS <span class="cert-filter-count" data-count-for="aws"></span>
+          </button>
+          <button class="cert-filter" type="button" data-filter="cisco" role="tab" aria-selected="false">
+            Cisco <span class="cert-filter-count" data-count-for="cisco"></span>
+          </button>
+          <button class="cert-filter" type="button" data-filter="sfia" role="tab" aria-selected="false">
+            SFIA <span class="cert-filter-count" data-count-for="sfia"></span>
+          </button>
         </div>
+
+        <div class="cert-grid" id="cert-grid" role="list"></div>
       </section>
 
       <!-- Contact -->
@@ -471,24 +482,53 @@
         </div>
 
         <div class="contact-wrapper">
-          <form class="contact-form glass-card reveal" id="contact-form" novalidate>
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name" />
+          <form
+            class="contact-form glass-card reveal"
+            id="contact-form"
+            action="https://api.web3forms.com/submit"
+            method="POST"
+            novalidate
+          >
+            <input type="hidden" name="access_key" value="9231cf5a-c5c9-48b4-bc9c-b09dd36aad54" />
+            <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+            <div class="contact-form-fields" id="contact-form-fields">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name" />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@email.com" />
+              </div>
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject_line" required placeholder="Project or opportunity" />
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project or role..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-full" id="contact-submit">
+                <span class="btn-text">Send Message</span>
+                <span class="btn-loading" hidden>
+                  <i class="bx bx-loader-alt bx-spin" aria-hidden="true"></i> Sending...
+                </span>
+              </button>
             </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@email.com" />
+
+            <div class="form-success" id="form-success" hidden>
+              <div class="form-success-icon" aria-hidden="true">
+                <i class="bx bx-check"></i>
+              </div>
+              <h3>Message sent successfully!</h3>
+              <p>
+                Thanks for reaching out.<br />
+                I'll get back to you as soon as possible.
+              </p>
+              <button type="button" class="btn btn-outline" id="form-reset">Send Another Message</button>
             </div>
-            <div class="form-group">
-              <label for="subject">Subject</label>
-              <input type="text" id="subject" name="subject" required placeholder="Project or opportunity" />
-            </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project or role..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-full">Send Message</button>
+
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
 
@@ -550,6 +590,46 @@
     >
       <i class="bx bx-chevron-up"></i>
     </button>
+
+    <!-- Certification detail modal -->
+    <div class="cert-modal" id="cert-modal" aria-hidden="true">
+      <div class="cert-modal-backdrop" data-cert-modal-close></div>
+      <div
+        class="cert-modal-dialog glass-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cert-modal-title"
+      >
+        <button class="cert-modal-close" type="button" data-cert-modal-close aria-label="Close certification details">
+          <i class="bx bx-x"></i>
+        </button>
+        <div class="cert-modal-badge-wrap">
+          <img class="cert-modal-badge" id="cert-modal-badge" src="" alt="" width="200" height="200" />
+        </div>
+        <div class="cert-modal-body">
+          <span class="cert-modal-category" id="cert-modal-category"></span>
+          <h3 class="cert-modal-title" id="cert-modal-title"></h3>
+          <p class="cert-modal-issuer" id="cert-modal-issuer"></p>
+          <p class="cert-modal-description" id="cert-modal-description"></p>
+          <div class="cert-modal-skills">
+            <h4>Skills</h4>
+            <ul id="cert-modal-skills"></ul>
+          </div>
+          <div class="cert-modal-meta">
+            <p><i class="bx bx-calendar" aria-hidden="true"></i> <span id="cert-modal-date"></span></p>
+            <p id="cert-modal-expiry-wrap" class="cert-modal-expiry" hidden>
+              <i class="bx bx-time-five" aria-hidden="true"></i> <span id="cert-modal-expiry"></span>
+            </p>
+          </div>
+          <div class="cert-modal-actions">
+            <a class="btn cert-modal-verify" id="cert-modal-verify" href="#" target="_blank" rel="noopener noreferrer">
+              <i class="bx bx-link-external" aria-hidden="true"></i> Verify on Credly
+            </a>
+            <button class="btn btn-outline" type="button" data-cert-modal-close>Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <script src="script.js" defer></script>
   </body>
