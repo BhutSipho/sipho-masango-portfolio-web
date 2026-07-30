@@ -3,85 +3,554 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio Website</title>
+    <meta
+      name="description"
+      content="Sipho Masango — Junior Full-Stack Software Developer based in South Africa. Python, Flask, PostgreSQL, Firebase, and REST APIs. View projects and get in touch."
+    />
+    <meta name="author" content="Sipho Masango" />
+    <meta name="theme-color" content="#080808" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sipho Masango | Junior Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="Junior Full-Stack Software Developer building practical web applications with Python, Flask, and modern tools."
+    />
+    <meta property="og:locale" content="en_ZA" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sipho Masango | Junior Full-Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Junior Full-Stack Software Developer building practical web applications with Python, Flask, and modern tools."
+    />
+
+    <title>Sipho Masango | Junior Full-Stack Software Developer</title>
+
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
     <link
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
       rel="stylesheet"
     />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sipho Masango",
+        "jobTitle": "Junior Full-Stack Software Developer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "ZA"
+        },
+        "knowsAbout": [
+          "Python",
+          "JavaScript",
+          "Flask",
+          "PostgreSQL",
+          "Firebase",
+          "REST APIs"
+        ],
+        "email": "masangosipho007@gmail.com",
+        "telephone": "+27659073532",
+        "url": "https://github.com/BhutSipho",
+        "sameAs": [
+          "https://github.com/BhutSipho",
+          "https://www.linkedin.com/in/sipho-masango-sm007"
+        ]
+      }
+    </script>
   </head>
   <body>
-    <header class="header">
-      <a href="#home" class="logo">
-          Sipho <span>Masango</span>
+    <!-- Loading screen -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader-inner">
+        <span class="loader-logo">SM</span>
+        <div class="loader-bar"><span></span></div>
+      </div>
+    </div>
+
+    <header class="header" id="header">
+      <a href="#home" class="logo" aria-label="Sipho Masango — Home">
+        Sipho <span>Masango</span>
       </a>
 
-      <i class ="bx bx-menu" id="menu-icon"></i>
+      <i class="bx bx-menu" id="menu-icon" aria-label="Toggle navigation menu" role="button" tabindex="0"></i>
 
-      <nav class="navbar">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+      <nav class="navbar" id="navbar" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#certifications" class="nav-link">Certifications</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
-      <button class="gradient-btn">Contact Me</button>
+      <a href="#contact" class="gradient-btn">Contact Me</a>
     </header>
-    
-    <section class="home" id="home">
-      <div class="home-content">
-        <h1>Hi, It's <span>Sipho</span></h1>
-        <h3>
-          I'm a <span>Software Developer</span>
-        </h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid sit corrupti quibusdam unde odio eius vel velit facere quisquam maiores adipisci deleniti labore similique, repellat impedit perferendis quam deserunt ducimus.
-        </p>
 
-        <div class="social-icons">
-          <a href="#">
-            <i class="bx bxl-github"></i>
-          </a>
+    <main>
+      <!-- Hero -->
+      <section class="home section" id="home">
+        <div class="home-content reveal">
+          <p class="home-greeting">Hello, I'm</p>
+          <h1>Sipho <span>Masango</span></h1>
+          <h2 class="home-role">
+            <span id="typing-text" aria-live="polite"></span
+            ><span class="typing-cursor" aria-hidden="true">|</span>
+          </h2>
+          <p class="home-summary">
+            Junior Full-Stack Developer based in South Africa. I build practical
+            web applications with
+            <strong>Python</strong>, <strong>Flask</strong>,
+            <strong>PostgreSQL</strong>, <strong>Firebase</strong>, and
+            <strong>REST APIs</strong> — and I'm always learning.
+          </p>
 
-          <a href="#">
-            <i class="bx bxl-linkedin-square"></i>
-          </a>
+          <div class="social-icons">
+            <a
+              href="https://github.com/BhutSipho"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+            >
+              <i class="bx bxl-github"></i>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/sipho-masango-sm007"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+            >
+              <i class="bx bxl-linkedin-square"></i>
+            </a>
+            <a
+              href="mailto:masangosipho007@gmail.com"
+              aria-label="Email Sipho Masango"
+            >
+              <i class="bx bx-envelope"></i>
+            </a>
+          </div>
 
-          <a href="#">
-            <i class="bx bxl-instagram-alt"></i>
-          </a>
-
-          <a href="#">
-            <i class="bx bxl-twitter"></i>
-          </a>
+          <div class="btn-group">
+            <a href="#projects" class="btn">View Projects</a>
+            <a
+              href="assets/documents/CV%20of%20Sipho%20Masango.pdf"
+              class="btn btn-outline"
+              download
+              >Download CV</a
+            >
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
         </div>
 
-        <div class="btn-group">
-          <a href="#" class="btn">Hire</a>
-          <a href="#contact" class="btn">Contact</a>
+        <div class="home-img reveal">
+          <div class="profile-ring">
+            <img
+              src="assets/images/image.png"
+              alt="Portrait of Sipho Masango, Junior Full-Stack Software Developer"
+              width="320"
+              height="320"
+              loading="eager"
+            />
+          </div>
         </div>
-      </div>
-      
-      <div class="home-img">
-        <img src="assets/images/image.png" alt="Sipho Masango">
+      </section>
 
-      </div>
-    </section>
+      <!-- About -->
+      <section class="about section" id="about">
+        <div class="about-img reveal">
+          <img
+            src="assets/images/image.png"
+            alt="Sipho Masango working on software development"
+            width="280"
+            height="280"
+            loading="lazy"
+          />
+        </div>
 
-    <section class="about" id="about">
+        <div class="about-content reveal">
+          <h2 class="section-title">About <span>Me</span></h2>
+          <p>
+            I'm passionate about software development and enjoy turning real-world
+            problems into working solutions. What drives me most is the process of
+            learning — picking up new tools, improving my code, and collaborating
+            with others to build something useful.
+          </p>
+          <p>
+            My goal is to grow into an excellent Full-Stack Developer. I'm currently
+            seeking opportunities where I can contribute, learn from experienced
+            teams, and keep building practical software.
+          </p>
+          <p class="about-education">
+            <i class="bx bx-book-reader" aria-hidden="true"></i>
+            Information Technology &amp; Computer Science (NCV Level 4) —
+            South West Gauteng College
+          </p>
+        </div>
+      </section>
 
-      <div class="about-img">
-        <img src="assets/images/image.png" alt="Sipho Masango">
-      </div>
+      <!-- Projects -->
+      <section class="projects section" id="projects">
+        <div class="section-header reveal">
+          <h2 class="section-title">Featured <span>Projects</span></h2>
+          <p class="section-subtitle">
+            Practical software I've contributed to — focused on real functionality
+            and collaborative development.
+          </p>
+        </div>
 
-      <div class="about-content">
-        <h2>About <span>Me</span></h2>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolor, tenetur aspernatur! Rerum exercitationem minus iusto debitis voluptate voluptatum! Totam ea illo doloremque similique harum voluptatibus nisi itaque ullam veniam? Nemo!</p>
-        <a href="#" class="btn">Read More</a>
-      </div>
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-image project-image--hub" role="img" aria-label="Personal Development Hub project preview">
+              <i class="bx bx-group" aria-hidden="true"></i>
+            </div>
+            <div class="project-body">
+              <h3>Personal Development Hub</h3>
+              <p>
+                Collaborative employee development platform. Contributed to
+                developing features, improving workflows, and collaborating within
+                an Agile development team.
+              </p>
+              <div class="tech-badges">
+                <span>Flutter</span>
+                <span>Python</span>
+                <span>Flask</span>
+                <span>PostgreSQL</span>
+                <span>Firebase</span>
+                <span>Git</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://github.com/BhutSipho"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-btn"
+                  ><i class="bx bxl-github"></i> GitHub</a
+                >
+                <a href="#" class="project-btn project-btn--demo" data-demo-unavailable
+                  ><i class="bx bx-link-external"></i> Live Demo</a
+                >
+              </div>
+            </div>
+          </article>
 
-    </section>
+          <article class="project-card reveal">
+            <div class="project-image project-image--bizai" role="img" aria-label="BizAI project preview">
+              <i class="bx bx-bar-chart-alt-2" aria-hidden="true"></i>
+            </div>
+            <div class="project-body">
+              <h3>BizAI</h3>
+              <p>
+                Business analytics dashboard designed to visualize financial
+                performance and provide useful insights using charts and analytics.
+              </p>
+              <div class="tech-badges">
+                <span>Python</span>
+                <span>Flask</span>
+                <span>Plotly</span>
+                <span>PostgreSQL</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://github.com/BhutSipho"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-btn"
+                  ><i class="bx bxl-github"></i> GitHub</a
+                >
+                <a href="#" class="project-btn project-btn--demo" data-demo-unavailable
+                  ><i class="bx bx-link-external"></i> Live Demo</a
+                >
+              </div>
+            </div>
+          </article>
 
-    <script src="script.js"></script>
+          <article class="project-card reveal">
+            <div class="project-image project-image--stock" role="img" aria-label="Stock Expense Tracker project preview">
+              <i class="bx bx-package" aria-hidden="true"></i>
+            </div>
+            <div class="project-body">
+              <h3>Stock Expense Tracker</h3>
+              <p>
+                Inventory and expense management application with dashboards and
+                reporting capabilities.
+              </p>
+              <div class="tech-badges">
+                <span>Python</span>
+                <span>Flask</span>
+                <span>SQLite</span>
+                <span>JavaScript</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://github.com/BhutSipho"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-btn"
+                  ><i class="bx bxl-github"></i> GitHub</a
+                >
+                <a href="#" class="project-btn project-btn--demo" data-demo-unavailable
+                  ><i class="bx bx-link-external"></i> Live Demo</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-image project-image--solo" role="img" aria-label="SOLO personal brand project preview">
+              <i class="bx bx-rocket" aria-hidden="true"></i>
+            </div>
+            <div class="project-body">
+              <h3>SOLO</h3>
+              <p>
+                A personal brand centred around technology, innovation, software
+                development, and continuous personal growth.
+              </p>
+              <div class="tech-badges">
+                <span>Brand</span>
+                <span>Innovation</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://github.com/BhutSipho"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-btn"
+                  ><i class="bx bxl-github"></i> GitHub</a
+                >
+                <a href="#" class="project-btn project-btn--demo" data-demo-unavailable
+                  ><i class="bx bx-link-external"></i> Live Demo</a
+                >
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="skills section" id="skills">
+        <div class="section-header reveal">
+          <h2 class="section-title">Technical <span>Skills</span></h2>
+          <p class="section-subtitle">
+            Technologies and tools I use in my development work.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <h3><i class="bx bx-code-alt" aria-hidden="true"></i> Languages</h3>
+            <ul>
+              <li>Python</li>
+              <li>JavaScript</li>
+              <li>HTML5</li>
+              <li>CSS3</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3><i class="bx bx-server" aria-hidden="true"></i> Backend</h3>
+            <ul>
+              <li>Flask</li>
+              <li>REST APIs</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3><i class="bx bx-data" aria-hidden="true"></i> Databases</h3>
+            <ul>
+              <li>PostgreSQL</li>
+              <li>SQLite</li>
+              <li>Firebase Firestore</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3><i class="bx bx-cloud" aria-hidden="true"></i> Cloud</h3>
+            <ul>
+              <li>AWS Cloud</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3><i class="bx bx-wrench" aria-hidden="true"></i> Tools</h3>
+            <ul>
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>Jira</li>
+              <li>VS Code</li>
+              <li>Cursor IDE</li>
+              <li>Postman</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3><i class="bx bx-user-voice" aria-hidden="true"></i> Professional Skills</h3>
+            <ul>
+              <li>Problem Solving</li>
+              <li>Communication</li>
+              <li>Teamwork</li>
+              <li>Continuous Learning</li>
+              <li>Attention to Detail</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section class="experience section" id="experience">
+        <div class="section-header reveal">
+          <h2 class="section-title">Work <span>Experience</span></h2>
+          <p class="section-subtitle">
+            Hands-on experience in a collaborative development environment.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-card reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-company">Khonology</span>
+              <h3>Junior Full-Stack Developer Trainee</h3>
+              <ul class="timeline-list">
+                <li>Working within Agile development teams</li>
+                <li>Using Git and GitHub for version control</li>
+                <li>Using Jira for project tracking</li>
+                <li>Developing backend functionality using Flask</li>
+                <li>Working with PostgreSQL and Firebase</li>
+                <li>REST API integration</li>
+                <li>Debugging software and UI improvements</li>
+                <li>Contributing to collaborative software projects</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Certifications -->
+      <section class="certifications section" id="certifications">
+        <div class="section-header reveal">
+          <h2 class="section-title">My <span>Certifications</span></h2>
+          <p class="section-subtitle">
+            Cloud and industry credentials supporting my development journey.
+          </p>
+        </div>
+
+        <div class="cert-grid">
+          <div class="cert-card glass-card reveal">
+            <i class="bx bxl-aws" aria-hidden="true"></i>
+            <h3>AWS Certified Cloud Practitioner</h3>
+          </div>
+          <div class="cert-card glass-card reveal">
+            <i class="bx bxl-aws" aria-hidden="true"></i>
+            <h3>AWS Academy Cloud Foundations</h3>
+          </div>
+          <div class="cert-card glass-card reveal">
+            <i class="bx bxl-aws" aria-hidden="true"></i>
+            <h3>AWS Academy Cloud Security Foundations</h3>
+          </div>
+          <div class="cert-card glass-card reveal">
+            <i class="bx bxl-aws" aria-hidden="true"></i>
+            <h3>AWS Academy Data Center Technician</h3>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="contact section" id="contact">
+        <div class="section-header reveal">
+          <h2 class="section-title">Get In <span>Touch</span></h2>
+          <p class="section-subtitle">
+            Open to employment and freelance opportunities. Let's connect.
+          </p>
+        </div>
+
+        <div class="contact-wrapper">
+          <form class="contact-form glass-card reveal" id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" required placeholder="Project or opportunity" />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project or role..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-full">Send Message</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="contact-info reveal">
+            <div class="contact-item glass-card">
+              <i class="bx bxl-github" aria-hidden="true"></i>
+              <div>
+                <h3>GitHub</h3>
+                <a href="https://github.com/BhutSipho" target="_blank" rel="noopener noreferrer">github.com/BhutSipho</a>
+              </div>
+            </div>
+            <div class="contact-item glass-card">
+              <i class="bx bxl-linkedin-square" aria-hidden="true"></i>
+              <div>
+                <h3>LinkedIn</h3>
+                <a href="https://www.linkedin.com/in/sipho-masango-sm007" target="_blank" rel="noopener noreferrer">linkedin.com/in/sipho-masango-sm007</a>
+              </div>
+            </div>
+            <div class="contact-item glass-card">
+              <i class="bx bx-envelope" aria-hidden="true"></i>
+              <div>
+                <h3>Email</h3>
+                <a href="mailto:masangosipho007@gmail.com">masangosipho007@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-item glass-card">
+              <i class="bx bx-phone" aria-hidden="true"></i>
+              <div>
+                <h3>Phone</h3>
+                <a href="tel:+27659073532">065 907 3532</a>
+              </div>
+            </div>
+            <div class="contact-item glass-card">
+              <i class="bx bx-map" aria-hidden="true"></i>
+              <div>
+                <h3>Location</h3>
+                <p>South Africa, Gauteng, Soweto</p>
+              </div>
+            </div>
+            <p class="contact-closing">
+              I'm actively looking for opportunities to grow as a software developer.
+              Whether you're hiring or need a collaborator on a project, I'd love to
+              hear from you.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; <span id="year"></span> Sipho Masango. Built with HTML, CSS &amp; JavaScript.</p>
+    </footer>
+
+    <button
+      class="scroll-top"
+      id="scroll-top"
+      aria-label="Scroll to top"
+      title="Back to top"
+    >
+      <i class="bx bx-chevron-up"></i>
+    </button>
+
+    <script src="script.js" defer></script>
   </body>
 </html>
